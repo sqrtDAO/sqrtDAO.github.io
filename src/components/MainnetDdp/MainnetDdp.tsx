@@ -177,7 +177,7 @@ const MainnetDdp = ({ variant, state, connected, data, epochActions }: MainnetDd
                   <EpochStatsCard
                     {...epochStats}
                     epochLabel={
-                      state === "finished" ? "Last epoch" : "Current epoch"
+                      state === "finished" ? "Last Epoch" : "Current Epoch"
                     }
                   >
                     <EpochComboChart

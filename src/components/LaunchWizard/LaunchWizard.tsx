@@ -353,7 +353,7 @@ const LaunchWizard = () => {
                 <Input state={symbol} label="Token symbol" placeholder="The ticker, e.g. DEV." />
                 <Input
                   state={supply}
-                  label="Total supply"
+                  label="Total Supply"
                   placeholder="How many tokens to create?"
                   suffix={symbol.value || undefined}
                 />

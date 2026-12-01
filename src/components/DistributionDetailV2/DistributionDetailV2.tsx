@@ -179,8 +179,8 @@ function computeShares(
 type RangeField = "from" | "to" | "count";
 
 const RANGE_FIELD_LABEL: Record<RangeField, string> = {
-  from: "From epoch",
-  to: "To epoch",
+  from: "From Epoch",
+  to: "To Epoch",
   count: "Spread across",
 };
 
@@ -1084,9 +1084,9 @@ const DistributionDetailV2 = ({
     },
     legend: {
       stats: [
-        { label: "Total epochs", value: fmtInt(stats.totalEpochs) },
+        { label: "Total Epochs", value: fmtInt(stats.totalEpochs) },
         {
-          label: "Supply per epoch (Flat release)",
+          label: "Supply per Epoch (flat release)",
           value: `${roundUnits(stats.supplyPerEpoch, tokenDecimals)} ${tokenSymbol}`,
         },
         {

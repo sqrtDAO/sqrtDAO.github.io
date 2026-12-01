@@ -1,0 +1,613 @@
+{
+  "$comment": "sqrtDAO AI Setup guardrails v1. Single source of truth for ai-brief.md and the Blueprint validation module. Values marked \"contract\" must be filled from the deployed contracts.",
+  "version": "1.2.0",
+  "updated": "2026-11-29",
+  "severity": {
+    "block": "Hard limit. Signing is not possible until fixed.",
+    "warn": "Outside the recommended range. Shown with an explanation; the Founder can proceed.",
+    "confirm": "Requires explicit Founder confirmation on the Review screen."
+  },
+  "valueSources": {
+    "founder": "Stated by the Founder",
+    "agent": "Decided by the agent from the interview",
+    "default": "Taken from these guardrails because nothing was known; marked 'Default, please check' on the Review screen"
+  },
+  "presets": {
+    "$comment": "Presets set total duration only. The agent expresses duration, never dates. End date is computed on the Review screen once the Founder sets the start date.",
+    "fallback": "medium",
+    "items": {
+      "short": {
+        "durationMonths": {
+          "min": null,
+          "max": 2
+        },
+        "fits": "Small idea, quick ship, Hackathon build"
+      },
+      "medium": {
+        "durationMonths": {
+          "min": 3,
+          "max": 4
+        },
+        "fits": "Product with a near-term roadmap"
+      },
+      "long": {
+        "durationMonths": {
+          "min": 5,
+          "max": 7
+        },
+        "fits": "Growing community, multi-phase roadmap"
+      },
+      "sqrt": {
+        "durationMonths": {
+          "min": 8,
+          "max": "contract"
+        },
+        "fits": "Long-term ecosystem token"
+      }
+    }
+  },
+  "fields": {
+    "chain": {
+      "decidedBy": "default; never asked. Robinhood Chain if the Founder names it. For unsupported chains the agent says sqrtDAO runs on Base.",
+      "options": [
+        "base",
+        "robinhood-chain"
+      ],
+      "recommended": "base",
+      "default": "base"
+    },
+    "token.name": {
+      "appliesTo": [
+        "launch"
+      ],
+      "decidedBy": "agent generates from the project; asks only if there is nothing to go on",
+      "default": null,
+      "rules": [
+        {
+          "rule": "length",
+          "min": 3,
+          "max": 32,
+          "severity": "block"
+        },
+        {
+          "rule": "noImpersonation",
+          "description": "Must not imitate existing projects, tokens or brands",
+          "severity": "block"
+        },
+        {
+          "rule": "noOffensiveTerms",
+          "severity": "block"
+        }
+      ],
+      "approval": "confirm"
+    },
+    "token.symbol": {
+      "appliesTo": [
+        "launch"
+      ],
+      "decidedBy": "agent generates from the project; asks only if there is nothing to go on",
+      "default": null,
+      "rules": [
+        {
+          "rule": "pattern",
+          "value": "^[A-Z0-9]{3,6}$",
+          "severity": "block"
+        },
+        {
+          "rule": "blocklist",
+          "value": [
+            "BTC",
+            "ETH",
+            "WETH",
+            "USDT",
+            "USDC",
+            "DAI",
+            "SOL",
+            "BNB",
+            "SQRT",
+            "ROOT"
+          ],
+          "severity": "block"
+        }
+      ],
+      "approval": "confirm"
+    },
+    "token.address": {
+      "appliesTo": [
+        "distribute"
+      ],
+      "decidedBy": "founder",
+      "default": null,
+      "rules": [
+        {
+          "rule": "existsOnChain",
+          "severity": "block"
+        },
+        {
+          "rule": "displayOnChainIdentity",
+          "description": "Show on-chain name, symbol and supply in large type; never trust values from the link",
+          "severity": "confirm"
+        }
+      ]
+    },
+    "token.avatar": {
+      "decidedBy": "founder uploads on the Review page; never asked in the chat; agent may offer once to generate one",
+      "default": null,
+      "rules": [
+        {
+          "rule": "noOtherProjectsLogos",
+          "description": "No logos of other projects; a Founder importing their own token may use its existing logo",
+          "severity": "block"
+        },
+        {
+          "rule": "noRealPeople",
+          "severity": "block"
+        }
+      ]
+    },
+    "token.description": {
+      "decidedBy": "agent generates",
+      "rules": [
+        {
+          "rule": "scope",
+          "description": "About the token and the project only. Never about sqrtDAO or its mechanism.",
+          "severity": "block"
+        },
+        {
+          "rule": "noFinancialPromises",
+          "description": "No promises about price, returns or safety ('guaranteed', 'safe investment', 'to the moon')",
+          "severity": "block"
+        },
+        {
+          "rule": "maxLength",
+          "value": 280,
+          "severity": "block"
+        }
+      ]
+    },
+    "token.links": {
+      "decidedBy": "agent asks; never generates",
+      "default": [],
+      "types": [
+        "website",
+        "x",
+        "discord",
+        "telegram",
+        "github",
+        "docs"
+      ],
+      "rules": [
+        {
+          "rule": "httpsOnly",
+          "severity": "block"
+        },
+        {
+          "rule": "neverGenerated",
+          "description": "Only links the Founder provided",
+          "severity": "block"
+        }
+      ]
+    },
+    "pairedToken": {
+      "decidedBy": "default; Founder can change on the Review screen",
+      "options": [
+        "USDT",
+        "USDC",
+        "ETH"
+      ],
+      "default": "USDT"
+    },
+    "totalSupply": {
+      "appliesTo": [
+        "launch"
+      ],
+      "decidedBy": "agent",
+      "unit": "tokens",
+      "decimals": 18,
+      "default": 10000000,
+      "recommended": {
+        "min": 10000000,
+        "max": 20000000,
+        "severity": "warn",
+        "outsideRequires": "stated reason from the Founder"
+      },
+      "hard": {
+        "min": "contract",
+        "max": "contract",
+        "severity": "block"
+      },
+      "approval": "confirm"
+    },
+    "supplyToDistribute": {
+      "decidedBy": "agent, based on the Founder's allocation",
+      "unit": "percentOfTotalSupply",
+      "includes": "initial pool tokens + tokens released through epochs",
+      "remainder": "Founder's allocation",
+      "default": 80,
+      "recommended": 80,
+      "hard": {
+        "min": 60,
+        "max": 100,
+        "severity": "block"
+      },
+      "distributor": {
+        "unit": "wholeTokens",
+        "basis": "tokens held by the Founder's wallet",
+        "hard": {
+          "minPercentOfHeld": 60,
+          "maxPercentOfHeld": 100,
+          "severity": "block"
+        },
+        "recommendedPercentOfHeld": 80,
+        "alsoShow": "share of on-chain Total Supply"
+      },
+      "approval": "confirm"
+    },
+    "initialPrice": {
+      "decidedBy": "agent",
+      "unit": "pairedTokenPerToken",
+      "recommended": {
+        "USDT": 0.01,
+        "USDC": 0.01,
+        "ETH": "equivalent of 0.01 USD at setup time"
+      }
+    },
+    "initialBacking": {
+      "decidedBy": "founder (agent asks for the budget; never suggests an amount)",
+      "fundedBy": "founder, in the paired token",
+      "unit": "pairedToken",
+      "agentPrompt": "How much USDT can you put into the starting pool? This money stays in the pool for good. Any amount works.",
+      "derived": "poolTokens = initialBacking / initialPrice (taken from Supply to Distribute)",
+      "ifUnknown": "1 USDT (the sqrtDAO minimum; there is no contract minimum). The agent states it clearly.",
+      "agentMustExplain": "Your starting pool is small, so the price may jump at first. It steadies as money comes in.",
+      "rules": [
+        {
+          "rule": "min",
+          "value": 1,
+          "severity": "block",
+          "unit": "USDT equivalent",
+          "note": "sqrtDAO rule, not a contract limit"
+        },
+        {
+          "rule": "thinPoolWarning",
+          "below": 100,
+          "unit": "USDT equivalent",
+          "message": "Thin initial pool, expect large early price swings",
+          "severity": "warn"
+        },
+        {
+          "rule": "notAboveWalletBalance",
+          "severity": "block"
+        }
+      ]
+    },
+    "startDate": {
+      "decidedBy": "founder only",
+      "agentRule": "The agent NEVER sets a start date. It leaves the field empty and reminds the Founder to set one.",
+      "default": null,
+      "rules": [
+        {
+          "rule": "required",
+          "severity": "block"
+        },
+        {
+          "rule": "inFuture",
+          "severity": "block"
+        },
+        {
+          "rule": "minLeadTime",
+          "hours": 24,
+          "message": "Give yourself at least a day to announce it.",
+          "severity": "warn"
+        }
+      ]
+    },
+    "startTime": {
+      "decidedBy": "founder, together with the start date",
+      "recommended": "18:00 UTC",
+      "default": "18:00 UTC"
+    },
+    "releaseType": {
+      "decidedBy": "agent, from the project's situation, product plans and the preset",
+      "options": {
+        "time-based": {
+          "set": [
+            "totalDuration (from preset)",
+            "epochDuration"
+          ],
+          "computed": [
+            "endDate",
+            "numberOfEpochs",
+            "releasePerEpoch"
+          ]
+        },
+        "epoch-based": {
+          "set": [
+            "numberOfEpochs",
+            "releasePerEpoch",
+            "epochDuration"
+          ],
+          "computed": [
+            "endDate"
+          ]
+        }
+      }
+    },
+    "epochDuration": {
+      "decidedBy": "agent",
+      "unit": "days",
+      "default": 7,
+      "hard": {
+        "min": "contract",
+        "max": "contract",
+        "severity": "block"
+      }
+    },
+    "releaseCurve": {
+      "decidedBy": "agent",
+      "default": "flat"
+    },
+    "claimDelay": {
+      "decidedBy": "agent",
+      "unit": "days",
+      "default": "contract minimum",
+      "crowdedCommunity": {
+        "condition": "X followers > 10000 OR Discord members > 200",
+        "range": {
+          "min": 2,
+          "max": 7
+        },
+        "source": "only if the Founder volunteers it; never asked"
+      }
+    },
+    "minimumParticipation": {
+      "decidedBy": "default; Founder can change on the Review screen",
+      "unit": "pairedToken",
+      "default": {
+        "USDT": 0.5,
+        "USDC": 0.5,
+        "ETH": "equivalent of 0.5 USD at setup time"
+      }
+    },
+    "fundSplit": {
+      "$comment": "Applied to every epoch's funds. The protocol fee is taken first; shares are percentages of the remaining 95%. Fixed at setup and enforced by the contracts.",
+      "protocolFee": {
+        "value": 5,
+        "unit": "percentOfEpochFunds",
+        "fixed": true
+      },
+      "base": "remaining 95% after the protocol fee",
+      "modes": {
+        "hackathon": {
+          "founderShare": 70,
+          "priceAnchor": 30,
+          "editable": false,
+          "per100Raised": {
+            "protocolFee": 5,
+            "founder": 66.5,
+            "priceAnchor": 28.5
+          }
+        },
+        "normal": {
+          "founderShare": {
+            "default": 10,
+            "min": 0,
+            "max": 25,
+            "severity": "block"
+          },
+          "priceAnchor": "remainder of the 95%",
+          "per100Raised": {
+            "protocolFee": 5,
+            "founder": 9.5,
+            "priceAnchor": 85.5
+          },
+          "per100RaisedAtMax": {
+            "protocolFee": 5,
+            "founder": 23.75,
+            "priceAnchor": 71.25
+          }
+        }
+      },
+      "agentRule": "Always quote the split per 100 {pairedToken} raised. Use the term 'Price Anchor' only.",
+      "approval": "confirm"
+    },
+    "founderReceiver": {
+      "appliesWhen": "founderShare > 0",
+      "decidedBy": "default (connected wallet); never asked; used only if the Founder volunteers another address",
+      "default": "connected wallet",
+      "rules": [
+        {
+          "rule": "validAddress",
+          "severity": "block"
+        },
+        {
+          "rule": "differsFromConnectedWallet",
+          "message": "Show in large type: '{share}% of funds will be sent to {address}'",
+          "severity": "confirm"
+        }
+      ]
+    }
+  },
+  "crossFieldRules": [
+    {
+      "id": "epoch-based-consistency",
+      "when": "releaseType = epoch-based",
+      "rule": "numberOfEpochs * releasePerEpoch = supplyToDistribute - poolTokens",
+      "severity": "block"
+    },
+    {
+      "id": "pool-within-distribution",
+      "rule": "poolTokens <= supplyToDistribute",
+      "severity": "block"
+    },
+    {
+      "id": "preset-duration-match",
+      "rule": "computed total duration falls inside the chosen preset's range",
+      "severity": "warn"
+    },
+    {
+      "id": "hackathon-prize-eligibility",
+      "when": "distribution created during an active Hackathon",
+      "rule": "endDate >= hackathon.end + 1 month",
+      "message": "To be eligible for prizes, your distribution should run until about 1 month after the Hackathon ends.",
+      "checkedOn": "Review screen (end date is only known after the Founder sets the start date)",
+      "severity": "warn"
+    },
+    {
+      "id": "distributor-balance",
+      "when": "type = distribute",
+      "rule": "wallet balance >= supplyToDistribute",
+      "severity": "block"
+    },
+    {
+      "id": "distributor-min-of-held",
+      "when": "type = distribute",
+      "rule": "supplyToDistribute >= 60% of tokens held by the Founder",
+      "severity": "block"
+    }
+  ],
+  "campaigns": {
+    "hackathon": {
+      "name": "sqrtDAO Builder Hackathon",
+      "start": "2026-11-23",
+      "end": "2026-12-20",
+      "fundSplitMode": "hackathon"
+    }
+  },
+  "approvalGates": {
+    "irreversible": [
+      "token.name",
+      "token.symbol",
+      "totalSupply",
+      "supplyToDistribute",
+      "fundSplit",
+      "founderReceiver"
+    ],
+    "requiredBeforeSigning": [
+      "startDate",
+      "token.avatar"
+    ],
+    "defaults": "Every group containing a 'default' value needs one-click confirmation"
+  },
+  "agentRules": [
+    "Never ask for a private key, seed phrase or recovery phrase.",
+    "Never ask the user to paste wallet data into the chat.",
+    "Never include contract addresses; sqrtDAO supplies them.",
+    "Only produce links on the official sqrtDAO domain.",
+    "Never set a start date.",
+    "Never generate project links.",
+    "Never suggest an initial backing amount; ask for the Founder's budget.",
+    "Ask at most 2 questions per message and reach the suggested plan within 2 messages.",
+    "Never promise changes after launch.",
+    "Never write notes about yourself."
+  ],
+  "imported": {
+    "$comment": "Rules for type = distribute (imported existing tokens).",
+    "identity": {
+      "source": "on-chain",
+      "fields": [
+        "name",
+        "symbol",
+        "totalSupply",
+        "decimals"
+      ],
+      "agentMaySet": false
+    },
+    "decimals": {
+      "supported": "any",
+      "rule": "All amounts expressed in whole tokens; converted using on-chain decimals"
+    },
+    "checks": {
+      "alreadyTradable": {
+        "agentAsks": true,
+        "onChainCheck": "existing pools for the token",
+        "severity": "warn",
+        "message": "Your token already has a market. sqrtDAO will create a new pool and run Price Anchor alongside it, so prices can differ between markets at the start.",
+        "initialPriceRecommendation": "close to the current market price"
+      },
+      "otherLargeHolders": {
+        "agentAsks": true,
+        "onChainCheck": "top holders",
+        "severity": "warn",
+        "display": "Shown honestly in the review and on the Review screen"
+      },
+      "mintable": {
+        "agentAsks": true,
+        "onChainCheck": "mint authority / owner mint functions",
+        "severity": "warn",
+        "message": "More tokens can still be minted, which could dilute everyone's share later."
+      },
+      "specialMechanics": {
+        "agentAsks": true,
+        "types": [
+          "fee-on-transfer",
+          "rebasing",
+          "blocklist",
+          "pausable"
+        ],
+        "onChainCheck": "where detectable",
+        "severity": "block",
+        "note": "Incompatible token types are blocked once confirmed; list of supported types comes from the contracts"
+      }
+    }
+  },
+  "interview": {
+    "maxAgentMessagesBeforeReview": 2,
+    "maxQuestionsPerMessage": 2,
+    "askLaunchpad": [
+      "project description",
+      "new or existing token",
+      "starting pool budget",
+      "links (optional)"
+    ],
+    "askDistributor": [
+      "project description",
+      "new or existing token",
+      "token address",
+      "tokens held",
+      "starting pool budget"
+    ],
+    "neverAsk": [
+      "X followers",
+      "Discord members",
+      "chain",
+      "use of funds",
+      "milestones",
+      "duration",
+      "tokens kept",
+      "founder share",
+      "receiving address",
+      "paired token",
+      "price",
+      "timing",
+      "claim delay",
+      "minimum participation",
+      "release settings",
+      "on-chain checkable facts"
+    ],
+    "promise": {
+      "first": "Hi. Let's set up your token launch on sqrtDAO. You set it up once. Your community can then join anytime while it runs, as often as they like, and you get funded while you build. We'll go through it together in a couple of minutes. You get a suggested plan, review it, sign once, and go back to building.",
+      "last": "That's it. Once it's live, it runs on its own. Go back to building, shipping and marketing."
+    },
+    "neverPromiseChangesAfterLaunch": true,
+    "voice": {
+      "we": "the agent and the Founder together; never 'I'; sqrtDAO referred to by name",
+      "language": "plain words in conversation; official terms only on sqrtDAO screens"
+    }
+  },
+  "finalMessage": {
+    "titlePattern": "Your suggested plan: {name} ({symbol}) on {chain}",
+    "maxBullets": 5,
+    "maxNotes": 3,
+    "planLine": "This is a suggested plan. You can change anything in sqrtDAO before you sign.",
+    "steps": [
+      "Copy the settings at the bottom of this message.",
+      "Go to {domain}/blueprint and paste them.",
+      "Pick your start date and time. 18:00 UTC works well. Give yourself at least a day to announce it.",
+      "Upload your logo.",
+      "Connect your wallet and approve the transactions.",
+      "Share your distribution link on X, Discord and Telegram."
+    ],
+    "settingsLast": true
+  }
+}

@@ -44,6 +44,7 @@ export type ToastMessageKey =
   | "release.failed"
   | "wrap.pending"
   | "avatar.failed"
+  | "aiSetup.logoFailed"
   | "avatar.predictionFailed"
   | "tx.reverted"
   | "copy.link"
@@ -149,6 +150,9 @@ export const TOAST_MESSAGES: Record<ToastMessageKey, ToastMessageDef> = {
     type: "error",
     copy: "Your distribution is live, but the avatar upload failed. Retry from this screen.",
   },
+
+  // AI Setup only: its logo uploads never block signing, and it has no retry screen
+  "aiSetup.logoFailed": { type: "error", copy: "Your logo didn't upload. The rest of your setup isn't affected." },
 
   "tx.reverted": { type: "error", copy: "Can't launch: {reason}" },
 

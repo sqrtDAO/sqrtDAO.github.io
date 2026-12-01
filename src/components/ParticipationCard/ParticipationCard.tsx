@@ -82,14 +82,14 @@ const StepButtons = ({
       <IconButton
         variant="outline"
         size={size}
-        aria-label="One epoch fewer"
+        aria-label="One Epoch fewer"
         icon={<IconMinus size={icon} />}
         onClick={() => onStep?.(-1)}
       />
       <IconButton
         variant="secondary"
         size={size}
-        aria-label="One epoch more"
+        aria-label="One Epoch more"
         icon={<IconPlus size={icon} />}
         onClick={() => onStep?.(1)}
       />
@@ -114,12 +114,12 @@ const EpochRange = ({
         From #epoch
       </span>
       <div className="col-span-2">
-        <RangeInput state={from} label="From epoch" />
+        <RangeInput state={from} label="From Epoch" />
       </div>
       <span className={`${BODY_M} whitespace-nowrap text-secondary`}>
         To #epoch
       </span>
-      <RangeInput state={to} label="To epoch" />
+      <RangeInput state={to} label="To Epoch" />
       <div>
         <span className="hidden xl:block">
           <StepButtons size="m" onStep={onStepEpochs} />
@@ -187,7 +187,7 @@ const ParticipationCard = ({
           state={epochs}
           label="Spread across"
           unit="Epochs"
-          placeholder="Number of epochs to participate"
+          placeholder="Number of Epochs to participate"
           disabled={disabled}
           slotWhen="filled"
           slot={

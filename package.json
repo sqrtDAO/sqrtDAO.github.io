@@ -5,7 +5,11 @@
   "scripts": {
     "tokens": "node scripts/build-tokens.mjs",
     "dev": "node scripts/build-tokens.mjs && next dev",
-    "build": "node scripts/build-tokens.mjs && next build",
+    "build": "node scripts/build-tokens.mjs && node scripts/build-ai-brief.mjs production && next build",
+    "test:ai-setup": "node --import ./src/lib/ai-setup/test-hooks.mjs --test src/lib/ai-setup/*.test.mjs src/lib/ai-setup/sign/*.test.mjs",
+    "ai-brief": "node scripts/build-ai-brief.mjs production",
+    "ai-brief:local": "node scripts/build-ai-brief.mjs local",
+    "build:ai-local": "node scripts/build-tokens.mjs && node scripts/build-ai-brief.mjs local && NEXT_PUBLIC_AI_SETUP_TARGET=local next build && node scripts/build-ai-brief.mjs production",
     "start": "node scripts/build-tokens.mjs && next start",
     "lint": "eslint",
     "format": "prettier --write ."

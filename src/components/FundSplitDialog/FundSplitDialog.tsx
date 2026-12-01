@@ -11,9 +11,9 @@ import { BODY_S } from "@/constants/typography";
 
 const DESCRIPTIONS: Record<keyof FundSplit, string> = {
   priceAnchorPct:
-    "A slice of each epoch's funds is used to buy the token and burn it. That steady buying supports the price from below, and burning shrinks supply over time, so the market the founder is building only gets stronger as the distribution runs.",
+    "Part of every Epoch's funds goes to Price Anchor, which keeps Epoch prices in line with the open Uniswap market.",
   founderSharePct:
-    "The cut the founder takes to fund their work, paid a little each epoch, not in one upfront lump. A low share signals they're here for the long build; a high one, that they're taking more off the top. It's shown here so you can judge it before you join.",
+    "The cut the Founder takes to fund their work, paid a little each Epoch, not in one upfront lump. A low share signals they're here for the long build; a high one, that they're taking more off the top. It's shown here so you can judge it before you join.",
   protocolFeePct:
     "The flat fee sqrtDAO takes to run the distribution. It's set by the protocol and applied to every launch — the exact percentage is shown above, with no hidden cuts.",
 };
@@ -36,7 +36,7 @@ const FundSplitDialog = ({
     ))}
     <Alert
       tone="info"
-      title="Most of each epoch's funds go back into supporting the token, a small share funds the team, and a fixed fee runs the platform."
+      title="Most of each Epoch's funds go back into supporting the token, a small share funds the team, and a fixed fee runs the platform."
     />
   </DialogShell>
 );

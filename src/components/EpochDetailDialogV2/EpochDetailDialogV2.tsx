@@ -33,7 +33,7 @@ const StatusChip = ({ live }: { live: boolean }) => (
     ) : (
       <IconCircleDot size={18} strokeWidth={1.75} />
     )}
-    {live ? "Live epoch" : "Closed"}
+    {live ? "Current Epoch" : "Closed"}
   </div>
 );
 
@@ -215,7 +215,7 @@ const EpochDetailDialogV2 = ({
                     <span className={`${BODY_L} text-primary`}>≈</span>
                   )}
                   <span className={`${BODY_L} text-primary`}>{sharePct}%</span>
-                  {isClosed && <span className={muted}>of epoch supply</span>}
+                  {isClosed && <span className={muted}>of Epoch supply</span>}
                 </p>
                 <p className="flex flex-wrap items-baseline gap-1">
                   {!isClosed && (
@@ -258,7 +258,7 @@ const EpochDetailDialogV2 = ({
             </div>
           )}
 
-          <StatRow label="Supply this epoch">
+          <StatRow label="Supply this Epoch">
             <Value>
               {fmtGrouped(epoch.supplyAmount ?? 0n, tokenDecimals ?? 18)}
             </Value>
@@ -294,7 +294,7 @@ const EpochDetailDialogV2 = ({
           {!isClosed && mine && (
             <Alert
               tone="info"
-              title="Final share is set when the epoch closes."
+              title="Final share is set when the Epoch closes."
             />
           )}
         </div>

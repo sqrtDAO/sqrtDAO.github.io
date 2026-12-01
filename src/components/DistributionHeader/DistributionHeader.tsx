@@ -151,7 +151,7 @@ const DistributionHeader = (props: DistributionHeaderProps) => {
             </div>
           </div>
           <div className="flex items-center gap-6">
-            <Address label="Creator address" value={props.creator} />
+            <Address label="Founder address" value={props.creator} />
             <Address
               label="Token contract address"
               value={props.tokenAddress}
@@ -175,7 +175,7 @@ const DistributionHeader = (props: DistributionHeaderProps) => {
           <NameRow {...props} />
         </div>
         <div className="flex gap-4">
-          <Address label="Creator address" value={props.creator} />
+          <Address label="Founder address" value={props.creator} />
           <Address
             label="Distribution address"
             value={props.distributionAddress}

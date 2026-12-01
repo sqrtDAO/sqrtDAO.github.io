@@ -9,7 +9,7 @@ export type FundSplit = {
 export const FUND_SPLIT_KEYS = [
   {
     key: "priceAnchorPct",
-    label: "Price anchor",
+    label: "Price Anchor",
     text: "text-(--color-support-teal-300)",
   },
   {

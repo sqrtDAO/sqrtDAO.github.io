@@ -285,7 +285,7 @@ const SupplySlider = ({
       max={100}
       value={value}
       disabled={disabled}
-      aria-label="Supply to distribute (% of available balance)"
+      aria-label="Supply to Distribute (% of available balance)"
       onChange={(e) => onChange(Number(e.target.value))}
       className="relative h-5 w-full cursor-pointer appearance-none bg-transparent disabled:cursor-not-allowed [&::-moz-range-thumb]:size-5 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-0 [&::-moz-range-thumb]:bg-action [&::-moz-range-track]:bg-transparent [&::-webkit-slider-runnable-track]:h-5 [&::-webkit-slider-runnable-track]:bg-transparent [&::-webkit-slider-thumb]:size-5 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-action"
     />
@@ -763,7 +763,7 @@ const DistributeWizard = ({ initialToken }: { initialToken?: Address }) => {
     if (n > distributedNum) {
       perEpoch.onChange(v);
       epochs.onChange("1");
-      perEpoch.setError("Release per epoch exceeds the supply to distribute");
+      perEpoch.setError("Release per Epoch exceeds the supply to distribute");
       return;
     }
     const count = Math.max(1, Math.floor(distributedNum / n));
@@ -857,8 +857,8 @@ const totalDistributionAmount = useMemo(() => {
         }
         if (epochsCount < 1) {
           if (releaseTypeIdx === 0)
-            endDate.setError("End must cover at least one full epoch");
-          else epochs.setError("Must cover at least one full epoch");
+            endDate.setError("End must cover at least one full Epoch");
+          else epochs.setError("Must cover at least one full Epoch");
           return false;
         }
         if (releaseTypeIdx === 0 && !validateAll(endDate)) return false;
@@ -1357,14 +1357,14 @@ if (asset.native) {
               <div className={`${bodyL} flex w-full flex-col gap-6 text-primary`}>
                 <p>
                   Your token is released gradually, over timed windows called{" "}
-                  <strong className="font-bold">epochs</strong>, not all at once. In each epoch, people
-                  take part with funds. When it closes, that epoch&apos;s tokens are shared out
+                  <strong className="font-bold">Epochs</strong>, not all at once. In each Epoch, people
+                  take part with funds. When it closes, that Epoch&apos;s tokens are shared out
                   proportionally, at one price for everyone.
                 </p>
                 <p>
                   As it runs, your token <span className="text-accent">raises funds</span>, finds a{" "}
                   <span className="text-accent">fair price</span>, and builds{" "}
-                  <span className="text-accent">locked liquidity</span>, all at once.
+                  <span className="text-accent">non-withdrawable initial liquidity</span>, all at once.
                 </p>
               </div>
               <Actions>
@@ -1398,7 +1398,7 @@ if (asset.native) {
                       <p className={`${bodyM} text-secondary`}>These are set on-chain and can’t be changed.</p>
                       <Input state={tokenName} label="Token Name" disabled />
                       <Input state={tokenSymbol} label="Token symbol" disabled />
-                      <Input state={tokenSupply} label="Total supply" disabled />
+                      <Input state={tokenSupply} label="Total Supply" disabled />
                     </div>
                   </div>
                 </div>
@@ -1488,7 +1488,7 @@ if (asset.native) {
                         state={initialSupply}
                         onChange={onInitialSupplyChange}
                         label="Initial token supply"
-                        placeholder="first epoch release amount"
+                        placeholder="first Epoch release amount"
                         suffix={token.symbol}
                       />
                     </div>
@@ -1526,7 +1526,7 @@ if (asset.native) {
                   <Input
                     state={toDistribute}
                     onChange={onToDistributeChange}
-                    label="Supply to distribute"
+                    label="Supply to Distribute"
                     placeholder="0"
                     suffix={token.symbol}
                   />
@@ -1608,7 +1608,7 @@ if (asset.native) {
                   <div className="flex w-full gap-4 overflow-x-auto">
                     <ReleaseCard
                       name="Flat curve"
-                      description="Release equal amount each epoch"
+                      description="Release equal amount each Epoch"
                       icon={<IconEqualDouble size={24} />}
                       state="selected"
                       className="shrink-0"
@@ -1642,7 +1642,7 @@ if (asset.native) {
                     />
                     <p className={`${bodyM} text-primary`}>
                       {releaseTypeIdx === 0
-                        ? "With this choice, the number of epochs is calculated automatically."
+                        ? "With this choice, the number of Epochs is calculated automatically."
                         : "With this choice, the distribution duration is calculated automatically."}
                     </p>
                     {releaseTypeIdx === 0 ? (
@@ -1675,7 +1675,7 @@ if (asset.native) {
                             <Input
                               state={epochs}
                               onChange={epochsOnChange}
-                              label="Number of epochs"
+                              label="Number of Epochs"
                               placeholder="e.g. 54"
                               suffix="Epochs"
                             />
@@ -1684,7 +1684,7 @@ if (asset.native) {
                             <Input
                               state={perEpoch}
                               onChange={perEpochOnChange}
-                              label="Release per epoch"
+                              label="Release per Epoch"
                               placeholder="e.g. 100"
                               suffix={token.symbol}
                             />
@@ -1737,7 +1737,7 @@ if (asset.native) {
                     <div className="xl:flex-1">
                       <Input
                         state={minParticipation}
-                        label="Minimum participation (Optional)"
+                        label="Minimum Participation (optional)"
                         placeholder="e.g. 0.5"
                         suffix={asset?.symbol}
                       />
@@ -1749,7 +1749,7 @@ if (asset.native) {
                 </div>
                 <Rule />
                 <div className="flex w-full flex-col gap-4">
-                  <SectionLabel>After-epoch rules</SectionLabel>
+                  <SectionLabel>After-Epoch Rule</SectionLabel>
                   <div className="flex w-full flex-col gap-1">
                     <div className="flex w-full gap-1 overflow-hidden rounded-s border border-strong p-1" aria-hidden="true">
                       {/* Dynamic widths: founder/fee follow the live split; teal flexes over the rest. */}
@@ -1772,7 +1772,7 @@ if (asset.native) {
                     </div>
                   </div>
                   <SettingCard
-                    title="Price anchor (Buy and burn)"
+                    title="Price Anchor"
                     desc={`The protocol buys your token from the pool and burns it, keeping the clear price aligned with the open market. Protocol minimum: ${minAnchorPct}%.`}
                   />
                   <Rule />
@@ -1813,7 +1813,7 @@ if (asset.native) {
                   </div>
                   {/* TODO(copy): Figma 17640:95616 still has placeholder text for this description. */}
                   <HackathonBanner
-                    title="Fund Split changes due to hackathon period"
+                    title="During the sqrtDAO Builder Hackathon, the fund split is fixed."
                     icon={<Image src="/hackathon/logo-amber.svg" alt="" width={21} height={16} className="shrink-0" />}
                   >
                     Description about differences between normal fund split and this fund split
@@ -1864,8 +1864,8 @@ if (asset.native) {
                           ? formatDateTime(epochBasedEndMs)
                           : "—",
                     ],
-                    ["Number of epochs:", `${epochsCount}`],
-                    ["Release per epoch:", `${roundUnits(releasePerEpoch, token.decimals)} ${token.symbol}`],
+                    ["Number of Epochs:", `${epochsCount}`],
+                    ["Release per Epoch:", `${roundUnits(releasePerEpoch, token.decimals)} ${token.symbol}`],
                     ["Release type:", releaseTypeIdx === 0 ? "Time-based" : "Epoch-based"],
                     ["Epoch duration:", epochDurationInput.value],
                   ]}

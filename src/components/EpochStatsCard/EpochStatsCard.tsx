@@ -36,10 +36,10 @@ const Data = ({
 // Swatches copy EpochComboChart's colours; the price line is re-tinted amber below.
 const KEYS = [
   {
-    label: "Current epoch",
+    label: "Current Epoch",
     swatch: "h-3 w-0.5 rounded-t-xs bg-(--color-alpha-amber-45)",
   },
-  { label: "Participated epoch", swatch: "h-3 w-0.5 rounded-t-xs bg-infra" },
+  { label: "Participated Epoch", swatch: "h-3 w-0.5 rounded-t-xs bg-infra" },
   {
     label: "Participation",
     swatch: "h-3 w-0.5 rounded-t-xs bg-(--color-alpha-steel-12)",
@@ -84,7 +84,7 @@ const EpochStatsCard = (props: EpochStatsCardProps) => (
           <span className={UNIT}>{props.quoteSymbol}</span>
         </p>
       </Data>
-      <Data label="Participation this epoch">
+      <Data label="Participation this Epoch">
         <p className="flex items-baseline gap-1">
           <span className={VALUE}>{props.participation}</span>
           <span className={`${UNIT} text-primary`}>{props.quoteSymbol}</span>
